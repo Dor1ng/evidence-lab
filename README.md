@@ -6,6 +6,41 @@ EvidenceLab 是面向技术文档的“证据优先 RAG 工作台”。目标不
 2. 每个 Claim 由哪些真实 Chunk 支撑？
 3. 换一套 Chunk 或检索策略后，效果是否真的提升？
 
+## 第一次使用
+
+[快速体验与评测指南](QUICKSTART.md) · [演示文档](data/corpus/demo.md)
+
+以下命令使用 Windows PowerShell 和 Python 3.11（实测 3.11.9）。已下载源码时直接在仓库根目录从创建虚拟环境开始。首次安装和下载 BAAI/bge-small-zh-v1.5 需要联网。
+
+```powershell
+git clone https://github.com/Dor1ng/evidence-lab.git
+cd evidence-lab
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+### 先验证本地检索
+
+导入和检索无需大模型密钥。在同一终端运行以下命令，默认写入本地的 `default` 知识库。
+
+```powershell
+.\venv\Scripts\python.exe -m app.cli ingest .\data\corpus\demo.md
+.\venv\Scripts\python.exe -m app.cli retrieve "EvidenceLab 如何保证回答可追溯？"
+```
+
+成功时两条命令都会输出 JSON。检索结果中应能找到来自 demo.md 的片段，例如引用校验或 RetrievalTrace 的说明。若模型下载失败，检查网络和模型缓存后重试导入。
+
+### 再体验带引用的问答
+
+在本地 `.env` 中将 `EVIDENCELAB_LLM_API_KEY` 的占位值换为自己的 DeepSeek 密钥。生成答案会向模型服务发送问题和相关片段，可能产生费用。请使用示例资料，勿提交密钥。
+
+```powershell
+.\venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+```
+
+保持终端运行，打开 [工作台](http://127.0.0.1:8000/)，选择 `default`，输入“EvidenceLab 如何保证回答可追溯？”。查看回答中的引用并对照原文，再查看 Trace 中的检索过程。也可以在页面导入自己的 Markdown 文件。修改配置后按 Ctrl+C 停止服务再启动。
+
 ## 当前状态
 
 EvidenceLab v1 已把回答从 Chunk 级引用推进到 Claim 级证据映射，并在
@@ -61,15 +96,6 @@ Week 6 在固定语料、50 题回归集和重复运行下选定以下策略：
 - 如果成本和延迟成为约束，`context_k=3` 是保守回退；策略值均可通过
   `EVIDENCELAB_*` 环境变量覆盖，实际配置以每次运行写入的 Trace 为准。
 
-## 本地配置
-
-```powershell
-python -m venv venv
-Copy-Item .env.example .env
-```
-
-密钥只放本地 `.env`，不能提交到 Git。
-
 ## 接口
 
 - `GET /`（单页 Web UI）
@@ -95,23 +121,18 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/ingest `
 下拉框切换；提问、检索和预览都只使用当前选中的 collection。
 
 “选择目录并导入”会用浏览器目录选择器读取本地文件夹，只上传其中
-`.md`、`.markdown`、`.txt` 文件，并保留文件夹内的相对路径。知识库名称
+`.md`、`.markdown`、`.txt`、`.pdf`、`.docx` 文件，并保留文件夹内的相对路径。知识库名称
 可填写 3-63 个 ASCII 字母、数字、下划线或连字符；留空时会根据目录名
 自动生成，首尾必须是字母或数字。再次使用同名知识库会把新文档追加进去，
 重复文档会跳过。
 
-当前内容限制：
-
-- 只支持 UTF-8 编码的 Markdown/TXT，不支持 PDF、DOCX、HTML、图片或 OCR
-- 单文件没有额外的应用级大小上限；分块默认 600 字符、重叠 100 字符
-- 不提供删除、覆盖旧版本、增量同步或目录监听；修改同一路径的文件后重新
-  导入会作为新版本追加，需要清理 collection 才能移除旧版本
+建议先用 UTF-8 编码的 Markdown 或 TXT 验证流程。PDF 请使用含可提取文本的文档。文档更新、版本切换与回滚见[知识库管理说明](docs/collection-lifecycle-and-runtime.md)。
 
 命令行也可以直接使用 `--collection`：
 
 ```powershell
-.\venv\Scripts\python.exe -m app.cli ingest .\docs\guide.md --collection project-docs
-.\venv\Scripts\python.exe -m app.cli answer "问题" --collection project-docs
+.\venv\Scripts\python.exe -m app.cli ingest .\data\corpus\demo.md --collection project-docs
+.\venv\Scripts\python.exe -m app.cli answer "EvidenceLab 如何保证回答可追溯？" --collection project-docs
 ```
 
 ## 端到端演示
@@ -132,7 +153,7 @@ curl.exe -X POST http://127.0.0.1:8000/api/v1/ingest `
 
 ## 测试分级
 
-在 `projects/evidence-lab` 目录用 PowerShell 运行。默认 pytest 仍收集全部测试，真实 NLI 需要显式开启。日常按改动范围选用以下命令，不需要把三个分组和完整回归重复跑一遍。
+在仓库根目录用 PowerShell 运行。默认 pytest 仍收集全部测试，真实 NLI 需要显式开启。日常按改动范围选用以下命令，不需要把三个分组和完整回归重复跑一遍。
 
 ```powershell
 $py = '.\venv\Scripts\python.exe'
@@ -162,9 +183,9 @@ $env:EVIDENCELAB_RUN_SLOW = '1'
 .\venv\Scripts\python.exe -m pytest
 .\venv\Scripts\python.exe evals\run_eval.py --split dev --retrieval-only
 .\venv\Scripts\python.exe -m uvicorn app.main:app --reload
-.\venv\Scripts\python.exe -m app.cli ingest .\data\corpus\example.md
-.\venv\Scripts\python.exe -m app.cli retrieve "什么是 EvidenceLab？"
-.\venv\Scripts\python.exe -m app.cli answer "什么是 EvidenceLab？"
+.\venv\Scripts\python.exe -m app.cli ingest .\data\corpus\demo.md
+.\venv\Scripts\python.exe -m app.cli retrieve "EvidenceLab 如何保证回答可追溯？"
+.\venv\Scripts\python.exe -m app.cli answer "EvidenceLab 如何保证回答可追溯？"
 ```
 
 `answer` 需要先在项目根目录配置 `.env`，至少设置：
