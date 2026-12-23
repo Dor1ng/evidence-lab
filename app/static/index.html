@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidenceLab</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="brand">EvidenceLab</p>
+      <p class="tagline">证据优先的 RAG 工作台</p>
+    </div>
+    <div id="health" class="health" aria-live="polite">连接中</div>
+  </header>
+
+  <main>
+    <section class="query-band" aria-labelledby="query-title">
+      <div class="query-copy">
+        <h1 id="query-title">从证据追问</h1>
+        <p>回答、Claim 与引用会一起返回。</p>
+      </div>
+      <form id="query-form">
+        <div class="research-controls">
+          <label for="query-input">问题</label>
+          <select id="work-mode" aria-label="工作模式">
+            <option value="answer">问答</option>
+            <option value="research">研究</option>
+          </select>
+          <select id="research-limit" aria-label="最多研究步数" hidden>
+            <option value="6">最多 6 步</option><option value="5">最多 5 步</option>
+            <option value="4">最多 4 步</option><option value="3">最多 3 步</option>
+            <option value="2">最多 2 步</option><option value="1">最多 1 步</option>
+          </select>
+        </div>
+        <div class="query-controls">
+          <input
+            id="query-input"
+            name="query"
+            type="text"
+            autocomplete="off"
+            placeholder="例如：EvidenceLab 如何保证回答可追溯？"
+            required
+          >
+          <button id="submit-button" type="submit">检索并回答</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="error-panel" class="error-panel" hidden aria-live="assertive"></section>
+
+    <section class="panel research" id="research-panel" hidden aria-labelledby="research-title">
+      <div class="panel-heading"><h2 id="research-title">研究记录</h2>
+        <button type="button" class="secondary-button" id="research-resume" hidden>重新连接</button>
+      </div>
+      <p id="research-status" role="status"></p>
+      <div class="research-grid">
+        <ol id="research-events"></ol>
+        <article id="research-report"></article>
+      </div>
+    </section>
+
+    <section class="knowledge-panel panel" aria-labelledby="knowledge-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="knowledge-title">知识库管理</h2>
+          <span id="knowledge-summary" class="muted">加载中</span>
+        </div>
+        <div class="knowledge-actions">
+          <select id="knowledge-base-select" aria-label="切换当前知识库"></select>
+          <button
+            id="knowledge-refresh"
+            class="secondary-button"
+            type="button"
+            title="刷新知识库列表与文档"
+          >刷新</button>
+          <button
+            id="knowledge-delete-button"
+            class="danger-button"
+            type="button"
+            title="删除当前知识库（需确认）"
+          >删除当前库</button>
+        </div>
+      </div>
+
+      <form id="knowledge-create-form" class="knowledge-create" aria-label="新建知识库">
+        <div class="form-field">
+          <label for="knowledge-name">新建知识库名称</label>
+          <input
+            id="knowledge-name"
+            name="collection"
+            type="text"
+            maxlength="63"
+            autocomplete="off"
+            placeholder="如 team-docs（3-63 位字母/数字/_/-）"
+            aria-describedby="knowledge-name-hint"
+          >
+        </div>
+        <div class="form-field">
+          <label for="knowledge-description">描述（可选）</label>
+          <input
+            id="knowledge-description"
+            name="description"
+            type="text"
+            maxlength="200"
+            autocomplete="off"
+            placeholder="用途说明，如 团队规范与架构文档"
+          >
+        </div>
+        <button id="knowledge-create-button" type="submit">新建知识库</button>
+      </form>
+      <p id="knowledge-name-hint" class="muted knowledge-hint">
+        名称规则：3-63 个 ASCII 字母、数字、下划线或连字符，首尾为字母或数字。新建后会自动切换到新知识库。
+      </p>
+      <p
+        id="knowledge-management-status"
+        class="knowledge-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="knowledge-import">
+        <label for="knowledge-directory">本地目录</label>
+        <input
+          id="knowledge-directory"
+          type="file"
+          webkitdirectory
+          multiple
+          hidden
+        >
+        <span class="knowledge-import-target">
+          导入到当前知识库：<strong id="knowledge-import-target">default</strong>
+          <span class="muted">（支持 .md / .markdown / .txt / .pdf / .docx，保留相对路径）</span>
+        </span>
+        <button id="knowledge-import-button" type="button">
+          选择目录并导入
+        </button>
+      </div>
+      <p
+        id="knowledge-import-status"
+        class="muted knowledge-import-status"
+        aria-live="polite"
+      ></p>
+
+      <div
+        id="knowledge-import-progress"
+        class="import-progress"
+        hidden
+      >
+        <div class="import-progress-head">
+          <span id="knowledge-import-progress-title" class="import-progress-title">导入任务</span>
+          <span id="knowledge-import-job-status" class="muted"></span>
+        </div>
+        <div
+          id="knowledge-import-progress-track"
+          class="progress-track"
+          role="progressbar"
+          aria-label="目录导入进度"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-valuetext="等待开始"
+        >
+          <div id="knowledge-import-progress-bar" class="progress-bar"></div>
+        </div>
+        <p id="knowledge-import-progress-text" class="muted import-progress-text"></p>
+        <div id="knowledge-import-job-error" class="import-job-error" hidden></div>
+        <ul
+          id="knowledge-import-failures"
+          class="import-failures"
+          aria-label="失败文件"
+          hidden
+        ></ul>
+        <div class="import-progress-actions">
+          <button
+            id="knowledge-import-retry"
+            class="secondary-button"
+            type="button"
+            hidden
+          >重试失败文件</button>
+        </div>
+      </div>
+
+      <div class="section-heading knowledge-documents-heading">
+        <div class="knowledge-documents-title">
+          <h3>文档管理</h3>
+          <span id="knowledge-document-status" class="muted" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div
+        id="knowledge-preview"
+        class="knowledge-preview"
+        aria-live="polite"
+      ></div>
+      <nav
+        id="knowledge-pagination"
+        class="pagination"
+        aria-label="文档分页"
+        hidden
+      >
+        <button id="documents-prev" class="secondary-button small-button" type="button">上一页</button>
+        <span id="documents-page-info" class="muted" aria-live="polite"></span>
+        <button id="documents-next" class="secondary-button small-button" type="button">下一页</button>
+      </nav>
+    </section>
+
+    <section class="result-grid">
+      <article class="panel answer-panel">
+        <div class="panel-heading">
+          <h2>回答</h2>
+          <span id="answer-meta" class="muted"></span>
+        </div>
+
+        <div id="answer-progress" class="answer-progress" hidden>
+          <div class="answer-progress-head">
+            <span class="progress-spinner" aria-hidden="true"></span>
+            <span id="answer-progress-status" class="muted" role="status" aria-live="polite">正在连接回答服务…</span>
+          </div>
+          <ol id="answer-progress-stages" class="stage-chips" aria-label="回答生成阶段"></ol>
+        </div>
+
+        <div id="answer-text" class="answer-text empty-state">
+          提交问题后，这里显示带证据引用的回答。
+        </div>
+
+        <div class="section-heading">
+          <h3>Claim</h3>
+          <span id="claim-count" class="count">0</span>
+        </div>
+        <div id="claims" class="claim-list"></div>
+
+        <div class="section-heading">
+          <h3>引用</h3>
+          <span id="citation-count" class="count">0</span>
+        </div>
+        <div id="citations" class="citation-list"></div>
+      </article>
+
+      <aside class="panel trace-panel">
+        <div class="panel-heading">
+          <h2>Trace</h2>
+          <span id="trace-status" class="muted">等待请求</span>
+        </div>
+        <dl id="trace-metrics" class="metrics"></dl>
+        <div class="section-heading">
+          <h3>重排候选</h3>
+          <span id="candidate-count" class="count">0</span>
+        </div>
+        <ol id="trace-hits" class="trace-hits"></ol>
+      </aside>
+    </section>
+  </main>
+
+  <dialog
+    id="document-dialog"
+    class="modal document-dialog"
+    aria-labelledby="document-dialog-title"
+  >
+    <div class="modal-body">
+      <div class="panel-heading document-dialog-heading">
+        <div>
+          <h2 id="document-dialog-title">文档详情</h2>
+          <p id="document-dialog-meta" class="muted"></p>
+        </div>
+        <button
+          id="document-dialog-close"
+          class="secondary-button small-button"
+          type="button"
+          aria-label="关闭文档详情"
+        >关闭</button>
+      </div>
+
+      <div class="document-dialog-actions">
+        <button id="document-reindex-button" class="secondary-button small-button" type="button">重索引</button>
+        <button id="document-delete-button" class="danger-button small-button" type="button">删除文档</button>
+        <span id="document-dialog-status" class="muted document-dialog-status" role="status" aria-live="polite"></span>
+      </div>
+
+      <section id="document-content-section" class="document-section" aria-labelledby="document-content-title">
+        <div class="section-heading document-section-heading">
+          <h3 id="document-content-title">原文内容</h3>
+          <span id="document-locate-info" class="muted" aria-live="polite"></span>
+        </div>
+        <div
+          id="document-content"
+          class="document-content"
+          tabindex="0"
+          aria-label="文档原文内容"
+        ></div>
+      </section>
+
+      <section class="document-section" aria-labelledby="document-chunks-title">
+        <div class="section-heading document-section-heading">
+          <h3 id="document-chunks-title">Chunks</h3>
+          <span id="document-chunk-count" class="count">0</span>
+        </div>
+        <div id="document-chunks" class="document-chunks"></div>
+        <div id="document-chunks-more" class="load-more-row" hidden>
+          <span id="document-chunks-info" class="muted"></span>
+          <button id="document-chunks-load-more" class="secondary-button small-button" type="button">加载更多 Chunks</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog
+    id="confirm-dialog"
+    class="modal confirm-dialog"
+    aria-labelledby="confirm-dialog-title"
+    aria-describedby="confirm-dialog-message"
+  >
+    <div class="modal-body">
+      <h2 id="confirm-dialog-title">确认操作</h2>
+      <p id="confirm-dialog-message" class="confirm-dialog-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-dialog-cancel" class="secondary-button" type="button">取消</button>
+        <button id="confirm-dialog-confirm" class="danger-button" type="button">确认</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/research.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

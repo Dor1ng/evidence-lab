@@ -1,0 +1,737 @@
+{
+  "audit": {
+    "head": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+    "dirty": "M app/__init__.py\n M app/answer.py\n M app/chunker.py\n M app/config.py\n M app/embedder.py\n M app/ingestion.py\n M app/loader.py\n M app/main.py\n M app/metadata_store.py\n M app/models.py\n M app/query.py\n M app/retrieval.py\n M app/static/app.js\n M app/static/index.html\n M app/static/styles.css\n M app/vector_store.py\n?? app/claim_semantics.py\n?? app/concurrency.py\n?? app/embedding_cache.py\n?? app/evidence_gate.py\n?? app/import_jobs.py\n?? app/knowledge_bases.py\n?? app/knowledge_management.py\n?? app/lexical_index.py\n?? app/llm_async.py\n?? app/migration.py\n?? app/paths.py\n?? app/provenance.py\n?? app/reranker.py\n?? app/static/research.js\n?? app/streaming.py\n?? evals/datasets/\n?? evals/scripts/",
+    "working_tree_sha256": {
+      "app\\answer.py": "e6463aad1881585e0017e302e85b231d9499a647cc4553541190171d15246eb3",
+      "app\\chunker.py": "3d74061cddc9abc38d8f774a333e59ef256503044e6542183279fc1b69ff464f",
+      "app\\claim_semantics.py": "52945292f1c0bed8eff33690365e9723661ac99a7f0f72fdc382bb02ae1f80ea",
+      "app\\cli.py": "9488725b0d710d89e03c87970cffc2470def0b061f5e01ffe582c4014174ecf4",
+      "app\\concurrency.py": "1d33802d559b633480f95e7c3a65598b1476c114381bb19184d57476b5d5700f",
+      "app\\config.py": "816272cdd67065a277df7798f6edf8e4869ba6edb97d337828db671f51619cab",
+      "app\\embedder.py": "007a008e4ab1f05c1f1e0ab66656e69f6e15b0505dd7d9b41851f23abbef8777",
+      "app\\embedding_cache.py": "deac63021274b486603f24a81f69cb2e2fd4a3366d80af1ba04e26e2d5266324",
+      "app\\evidence.py": "5e9890d37a1b9587ec1ac4e1774ba02ce55bf49449a4858a03d270102b2d3547",
+      "app\\evidence_gate.py": "b853c217850b04db41d0c14addef2ae809b15f69fd851e08b17a3b34baf754d0",
+      "app\\import_jobs.py": "cb37862acc26d36951322cce6c0248b5c413514bdc628a9ab7f4f573d79f007e",
+      "app\\ingestion.py": "b276ea1f9e1029d9ecc2b8c94ccd6e1e350b55677c6dae7ffac3e69769065071",
+      "app\\knowledge_bases.py": "3a7cc0e6b6988e36f36265ba570374abf90bcb47552618f596ebae38348217eb",
+      "app\\knowledge_management.py": "251dd4375a0d9527c941868aef815852895d940ed9afb23967781efa832e08d3",
+      "app\\lexical_index.py": "502661ba3fcf146994a5df2ea8c175899abf2a5749903ad580318c214be4ecb3",
+      "app\\llm.py": "a265034509e3e6bc4948e3a9a05fbb42697b380f554bf715cb1f80c3f492d2ec",
+      "app\\llm_async.py": "eabdb2fcf1ccbe058e9438c6064adbc1a546a810d1e165d2af15cccd4895cfa4",
+      "app\\loader.py": "bbb19e6190a800644e3d510ce5344d3169ebceb1874ac91ef71472c80c131d27",
+      "app\\main.py": "c26df8973e45cd71ac794ee875d2e6d5b9f27e326f2e8867a7e41b351a22e5f0",
+      "app\\metadata_store.py": "0f168608d13a1250031ddc467b6fcfa7e6b9a903adddd139b65adeef939cabbf",
+      "app\\migration.py": "dd41d54e5d8d0a2049c9aab8599c0b618e9346a75bafe9b5ea36228251053124",
+      "app\\models.py": "531f588af56229052b05b2bf99fa35cac9d8e3a80fba99cda473c5ad4cbb5f5c",
+      "app\\paths.py": "4373aeb97f0f8a76ad15d1dfdc1899bfbf7249f9391645fbc31a0a7b744ef72f",
+      "app\\provenance.py": "9f30a03c6ab0ca3c1f676e296cd6aead51cede78366745cb91365586d7312072",
+      "app\\query.py": "f3bcdc1b057f713e84f972adc8c75a91049b464b052beb66eb70a60d921aec27",
+      "app\\reranker.py": "8ed1ffa126f935ecdde2b7bc653ddfeb5021ab6615991598bebc1ae30b8c6a0a",
+      "app\\retrieval.py": "e415b80f9e870da25845bd0191926e070dbb915af66ecb9d0438567c582b994f",
+      "app\\streaming.py": "4677aaf0556165eb576dd6c81a7957aaf23411baf6f9f6d70ade69a69574ef92",
+      "app\\vector_store.py": "aef6e056e6852f50a20304ff8e0482782442ba857bcc48267045f373f6ba80f9",
+      "app\\__init__.py": "2c128f6478b30e7d382d9ee80d7902b5eee07ba8fe9b70ee220562f14add77ea",
+      "evals\\scripts\\audit_semantics.py": "3a66ad24b81e6977336bdd40580c68fa8bda139efa53676d58dc18e02c7cf0a3",
+      "evals\\scripts\\build_baseline_report.py": "7024518982b28a483f25233e2ca9c3a56d861a3235bbd7b9121cada051051106",
+      "evals\\scripts\\build_v1_report.py": "954d4bbcf0eef850fe9c0bb96a99f02281824c33c8c8b33a74f61c65dfe2417c",
+      "evals\\scripts\\build_week6_context_report.py": "038239a971784f27d45ef052f4a2fc51faa5659e2d4d68acc61580503b4008be",
+      "evals\\scripts\\claim_semantic_eval.py": "47c865accaf5bf77cc18b669bf152a42e9a65b054318e74c5e85fff17ace1ae4",
+      "evals\\scripts\\compare_rerank.py": "0add13d4f575d24ffc67c1a24d6587234e845d066ea14ed039d93e13597e861f",
+      "evals\\scripts\\evidence_audit.py": "e2060f22dd52907cda54fb4c98480a198e11474cdb44e4e2ce4c569583eb1967",
+      "evals\\scripts\\evidence_gate_eval.py": "02ec391c0a08674d90aa2a153c4f8523b966387e3752dd91fa09537aae1c49a4",
+      "evals\\scripts\\prepare_v1_corpus.py": "0691db26a3c3a309a53b7daaf19eb8919527ef0bde73f8b2714df96f0d3e4cda",
+      "evals\\scripts\\task04_benchmark.py": "e3c557e8fd711cf4911ed2ce209810cb51d5cb930f475f7d3dae78df21775b8a",
+      "evals\\scripts\\task06_loadtest.py": "932383f45064a1cf41eb039144c53ade32c7a4975af79ee6e8f2e3092dd42b11"
+    },
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.9",
+    "cpu": "",
+    "audit_sha256": "e2060f22dd52907cda54fb4c98480a198e11474cdb44e4e2ce4c569583eb1967",
+    "inputs": {
+      "evals\\datasets\\questions.jsonl": "e9fb653426d8f644f67f389b18e045d80be6340bb5b9e5a5dc7bb37fabb89c8e",
+      "evals\\splits.json": "a42350bd536ac09b31aece4052d067e759dea32e81a0796859af75be497fb175",
+      "evals\\datasets\\holdout-v2.jsonl": "67828d1040608ac9a88a153aa105b89ade6b6cdc18ef218ea0a76526b018b255",
+      "evals\\run_eval.py": "e021aee8830c7f3b9ad82f506272b75adae538d9b5980a005f708390563cd693",
+      "evals\\scripts\\build_v1_report.py": "954d4bbcf0eef850fe9c0bb96a99f02281824c33c8c8b33a74f61c65dfe2417c"
+    },
+    "current_corpus": "3ae14f2dac00d5cf3798c1239e29e32146f16f8ee97e03f730b3214fa7b2c95b",
+    "question_hash": "b4dff09a28ea82a3dfbb272d0dee21e7d4d69993054efba72a9eadd75d20906c"
+  },
+  "runs": {
+    "week6-pool-20-linear-w50-ctx5-r0": {
+      "sources": [
+        {
+          "path": "evals/results/week6-pool-20-linear-w50-ctx5-r0.jsonl",
+          "sha256": "e6eb13f7fbc26ffbe641ad6f150d9ad927502d9f4ae139753f65688dc850fab0",
+          "config": {
+            "experiment_name": "week6-pool-20-linear-w50-ctx5",
+            "collection": "week6-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "13ec0804fdd5dc1e7d24952aed4bf9becd3f40d6496c322383469716553c077f",
+            "corpus_sha256": "42628c370587871f7832ce5647f64dba7f42d44111bfa7654bdf83d6bc6940ca",
+            "code_revision": "6e89bfd576d9391ae45e6e1009ef6967abca1890",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "rrf_k": 60,
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": false
+        }
+      ],
+      "recall": [
+        27,
+        48
+      ],
+      "n": 50,
+      "changed_queries": [
+        "E01",
+        "E06"
+      ],
+      "errors": 0,
+      "total_latency_ms": 109400.8715999953,
+      "exact_candidate": [
+        23,
+        48
+      ],
+      "selected": [
+        27,
+        48
+      ],
+      "exact_selected": [
+        23,
+        48
+      ],
+      "strict": [
+        33,
+        50
+      ],
+      "citation": [
+        45,
+        45
+      ],
+      "structural": [
+        68,
+        68
+      ],
+      "false_refusal": [
+        7,
+        33
+      ],
+      "refusal": [
+        14,
+        17
+      ],
+      "fact_ai": [
+        20,
+        33
+      ],
+      "nli": [
+        54,
+        68
+      ]
+    },
+    "week6-pool-20-linear-w50-ctx5-r1": {
+      "sources": [
+        {
+          "path": "evals/results/week6-pool-20-linear-w50-ctx5-r1.jsonl",
+          "sha256": "58e09de768e1c7e15551fd948bcaea14c47330a6eca7b28461334e5cc5942bad",
+          "config": {
+            "experiment_name": "week6-pool-20-linear-w50-ctx5",
+            "collection": "week6-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "13ec0804fdd5dc1e7d24952aed4bf9becd3f40d6496c322383469716553c077f",
+            "corpus_sha256": "42628c370587871f7832ce5647f64dba7f42d44111bfa7654bdf83d6bc6940ca",
+            "code_revision": "6e89bfd576d9391ae45e6e1009ef6967abca1890",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "rrf_k": 60,
+            "temperature": 0.0,
+            "repeat_index": 1
+          },
+          "same_question_hash": false
+        }
+      ],
+      "recall": [
+        27,
+        48
+      ],
+      "n": 50,
+      "changed_queries": [
+        "E01",
+        "E06"
+      ],
+      "errors": 0,
+      "total_latency_ms": 92294.24060000383,
+      "exact_candidate": [
+        23,
+        48
+      ],
+      "selected": [
+        27,
+        48
+      ],
+      "exact_selected": [
+        23,
+        48
+      ],
+      "strict": [
+        33,
+        50
+      ],
+      "citation": [
+        46,
+        46
+      ],
+      "structural": [
+        69,
+        69
+      ],
+      "false_refusal": [
+        8,
+        33
+      ],
+      "refusal": [
+        14,
+        17
+      ]
+    },
+    "week6-pool-20-linear-w50-ctx5-r2": {
+      "sources": [
+        {
+          "path": "evals/results/week6-pool-20-linear-w50-ctx5-r2.jsonl",
+          "sha256": "98985aba68bafe71055835327e4c89029d83fbb72029185b6796ba906fc38625",
+          "config": {
+            "experiment_name": "week6-pool-20-linear-w50-ctx5",
+            "collection": "week6-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "13ec0804fdd5dc1e7d24952aed4bf9becd3f40d6496c322383469716553c077f",
+            "corpus_sha256": "42628c370587871f7832ce5647f64dba7f42d44111bfa7654bdf83d6bc6940ca",
+            "code_revision": "6e89bfd576d9391ae45e6e1009ef6967abca1890",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "rrf_k": 60,
+            "temperature": 0.0,
+            "repeat_index": 2
+          },
+          "same_question_hash": false
+        }
+      ],
+      "recall": [
+        27,
+        48
+      ],
+      "n": 50,
+      "changed_queries": [
+        "E01",
+        "E06"
+      ],
+      "errors": 0,
+      "total_latency_ms": 434822.02160000463,
+      "exact_candidate": [
+        23,
+        48
+      ],
+      "selected": [
+        27,
+        48
+      ],
+      "exact_selected": [
+        23,
+        48
+      ],
+      "strict": [
+        33,
+        50
+      ],
+      "citation": [
+        45,
+        45
+      ],
+      "structural": [
+        69,
+        69
+      ],
+      "false_refusal": [
+        8,
+        33
+      ],
+      "refusal": [
+        14,
+        17
+      ]
+    },
+    "sprint-vector": {
+      "sources": [
+        {
+          "path": "history-20261217.zip!output/evidence-lab-sprint-final/retrieval-vector.jsonl",
+          "sha256": "ab0dcceb6bb970ee526121cfb63764977daa57c1d24e1e30ad9596e27831d657",
+          "config": {
+            "experiment_name": "sprint-vector-dev-final",
+            "collection": "sprint-final",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "f4bc952d19de7fa183f580ba5e94e5d2bfc2fc9c117c121e2e75310ae86428d2",
+            "dataset_split": "dev",
+            "evaluation_mode": "retrieval",
+            "corpus_sha256": "883fc53e259a5766f535914b2648827199a595a4475c8882782b66296d33c028",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 3,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": false,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.0,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        16,
+        36
+      ],
+      "n": 35,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 949.5432002004236,
+      "exact_candidate": [
+        15,
+        36
+      ],
+      "selected": [
+        14,
+        36
+      ],
+      "exact_selected": [
+        14,
+        36
+      ]
+    },
+    "sprint-hybrid": {
+      "sources": [
+        {
+          "path": "history-20261217.zip!output/evidence-lab-sprint-final/retrieval-dev.jsonl",
+          "sha256": "43ebd3c646df81bad4427a25dfb747b307866b744cb362c0eb8a322f11bc46c2",
+          "config": {
+            "experiment_name": "sprint-hybrid-dev-final",
+            "collection": "sprint-final",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "f4bc952d19de7fa183f580ba5e94e5d2bfc2fc9c117c121e2e75310ae86428d2",
+            "dataset_split": "dev",
+            "evaluation_mode": "retrieval",
+            "corpus_sha256": "883fc53e259a5766f535914b2648827199a595a4475c8882782b66296d33c028",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 3,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": true,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        31,
+        36
+      ],
+      "n": 35,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 1495.0820999220014,
+      "exact_candidate": [
+        30,
+        36
+      ],
+      "selected": [
+        24,
+        36
+      ],
+      "exact_selected": [
+        23,
+        36
+      ]
+    },
+    "01-vector": {
+      "sources": [
+        {
+          "path": "evals/results/task01-dev-vector-only.jsonl",
+          "sha256": "9720607c0d35648192c62cc79d4d519f1437e833f9f59884f796c8a4a0d786fe",
+          "config": {
+            "experiment_name": "task01-dev-vector-only",
+            "collection": "eval-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "f4bc952d19de7fa183f580ba5e94e5d2bfc2fc9c117c121e2e75310ae86428d2",
+            "dataset_split": "dev",
+            "evaluation_mode": "retrieval",
+            "corpus_sha256": "544175790591239057f25180e6d125fc483d94d5bdfc8386697c3638e3ee8c2b",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "none",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": false,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "rerank_model": "BAAI/bge-reranker-base",
+            "rerank_model_revision": "main",
+            "rerank_max_length": 512,
+            "rerank_batch_size": 16,
+            "rerank_device": "auto",
+            "rerank_fallback": "linear",
+            "evidence_gate_enabled": false,
+            "evidence_gate_score_source": "auto",
+            "evidence_gate_low_threshold": null,
+            "evidence_gate_high_threshold": null,
+            "evidence_gate_vector_low_threshold": null,
+            "evidence_gate_vector_high_threshold": null,
+            "evidence_gate_cross_encoder_low_threshold": null,
+            "evidence_gate_cross_encoder_high_threshold": null,
+            "evidence_gate_threshold_version": "uncalibrated",
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        15,
+        36
+      ],
+      "n": 35,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 1486.0797001165338,
+      "exact_candidate": [
+        14,
+        36
+      ],
+      "selected": [
+        15,
+        36
+      ],
+      "exact_selected": [
+        14,
+        36
+      ]
+    },
+    "01-linear": {
+      "sources": [
+        {
+          "path": "evals/results/task01-dev-linear.jsonl",
+          "sha256": "9b806f3106c646b07250c90fdc448340c147f8bfbffb44a016474ce8cf9e16a1",
+          "config": {
+            "experiment_name": "task01-dev-linear",
+            "collection": "eval-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "f4bc952d19de7fa183f580ba5e94e5d2bfc2fc9c117c121e2e75310ae86428d2",
+            "dataset_split": "dev",
+            "evaluation_mode": "retrieval",
+            "corpus_sha256": "544175790591239057f25180e6d125fc483d94d5bdfc8386697c3638e3ee8c2b",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": true,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "rerank_model": "BAAI/bge-reranker-base",
+            "rerank_model_revision": "main",
+            "rerank_max_length": 512,
+            "rerank_batch_size": 16,
+            "rerank_device": "auto",
+            "rerank_fallback": "linear",
+            "evidence_gate_enabled": false,
+            "evidence_gate_score_source": "auto",
+            "evidence_gate_low_threshold": null,
+            "evidence_gate_high_threshold": null,
+            "evidence_gate_vector_low_threshold": null,
+            "evidence_gate_vector_high_threshold": null,
+            "evidence_gate_cross_encoder_low_threshold": null,
+            "evidence_gate_cross_encoder_high_threshold": null,
+            "evidence_gate_threshold_version": "uncalibrated",
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        31,
+        36
+      ],
+      "n": 35,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 2313.157699711155,
+      "exact_candidate": [
+        30,
+        36
+      ],
+      "selected": [
+        31,
+        36
+      ],
+      "exact_selected": [
+        30,
+        36
+      ]
+    },
+    "02-linear-full": {
+      "sources": [
+        {
+          "path": "evals/results/task02-full-dev-vector-gateoff.jsonl",
+          "sha256": "ad2e79d81187bc9d3f43f85c7a22a951d19cf2ce59a3059b43ee35926dc27bac",
+          "config": {
+            "experiment_name": "task02-full-dev-vector-gateoff",
+            "collection": "eval-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "f4bc952d19de7fa183f580ba5e94e5d2bfc2fc9c117c121e2e75310ae86428d2",
+            "dataset_split": "dev",
+            "evaluation_mode": "full",
+            "corpus_sha256": "544175790591239057f25180e6d125fc483d94d5bdfc8386697c3638e3ee8c2b",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": true,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "rerank_model": "BAAI/bge-reranker-base",
+            "rerank_model_revision": "main",
+            "rerank_max_length": 512,
+            "rerank_batch_size": 16,
+            "rerank_device": "auto",
+            "rerank_fallback": "linear",
+            "evidence_gate_enabled": false,
+            "evidence_gate_score_source": "auto",
+            "evidence_gate_low_threshold": null,
+            "evidence_gate_high_threshold": null,
+            "evidence_gate_vector_low_threshold": null,
+            "evidence_gate_vector_high_threshold": null,
+            "evidence_gate_cross_encoder_low_threshold": null,
+            "evidence_gate_cross_encoder_high_threshold": null,
+            "evidence_gate_threshold_version": "uncalibrated",
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        },
+        {
+          "path": "evals/results/task02-full-test-vector-gateoff.jsonl",
+          "sha256": "fe7316accd209ffda117a18f1003d9026ec4c76c2d86468b9596ec86e5e3d563",
+          "config": {
+            "experiment_name": "task02-full-test-vector-gateoff",
+            "collection": "eval-v1",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\questions.jsonl",
+            "dataset_sha256": "1a82c9dd00839a95ea3372e033fe394da33fb492bf0723a7c1f21756a978c6ff",
+            "dataset_split": "test",
+            "evaluation_mode": "full",
+            "corpus_sha256": "544175790591239057f25180e6d125fc483d94d5bdfc8386697c3638e3ee8c2b",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 5,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": true,
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "rerank_model": "BAAI/bge-reranker-base",
+            "rerank_model_revision": "main",
+            "rerank_max_length": 512,
+            "rerank_batch_size": 16,
+            "rerank_device": "auto",
+            "rerank_fallback": "linear",
+            "evidence_gate_enabled": false,
+            "evidence_gate_score_source": "auto",
+            "evidence_gate_low_threshold": null,
+            "evidence_gate_high_threshold": null,
+            "evidence_gate_vector_low_threshold": null,
+            "evidence_gate_vector_high_threshold": null,
+            "evidence_gate_cross_encoder_low_threshold": null,
+            "evidence_gate_cross_encoder_high_threshold": null,
+            "evidence_gate_threshold_version": "uncalibrated",
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        39,
+        48
+      ],
+      "n": 50,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 53564.14030032465,
+      "exact_candidate": [
+        38,
+        48
+      ],
+      "selected": [
+        39,
+        48
+      ],
+      "exact_selected": [
+        38,
+        48
+      ],
+      "strict": [
+        38,
+        50
+      ],
+      "citation": [
+        64,
+        64
+      ],
+      "structural": [
+        94,
+        94
+      ],
+      "false_refusal": [
+        0,
+        33
+      ],
+      "refusal": [
+        12,
+        17
+      ]
+    },
+    "blind": {
+      "sources": [
+        {
+          "path": "evals/reports/evidence-audit/blind.jsonl",
+          "sha256": "684f708d07d6c54355d94d665f0e7b210e5c2202551f192315f91b2962395e3f",
+          "config": {
+            "experiment_name": "holdout-v2",
+            "collection": "holdout-v2",
+            "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\datasets\\holdout-v2.jsonl",
+            "dataset_sha256": "748df8512631972fe713fc6d48e73cbc0b64eaa3228bac082e822a8b1408f667",
+            "dataset_split": "blind",
+            "evaluation_mode": "retrieval",
+            "corpus_sha256": "3ae14f2dac00d5cf3798c1239e29e32146f16f8ee97e03f730b3214fa7b2c95b",
+            "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+            "embedding_model": "BAAI/bge-small-zh-v1.5",
+            "answer_model": "deepseek-chat",
+            "candidate_pool_size": 20,
+            "top_k": 5,
+            "context_k": 3,
+            "rerank_mode": "linear",
+            "rerank_vector_weight": 0.5,
+            "rerank_lexical_weight": 0.5,
+            "lexical_recall_enabled": true,
+            "retrieval_index_mode": "fts",
+            "fts_shortlist_size": 200,
+            "fts_ranking_mode": "coverage",
+            "lexical_heading_weight": 0.2,
+            "source_diversity_penalty": 0.05,
+            "context_dedup_enabled": true,
+            "rrf_k": 60,
+            "rerank_model": "BAAI/bge-reranker-base",
+            "rerank_model_revision": "main",
+            "rerank_max_length": 512,
+            "rerank_batch_size": 16,
+            "rerank_device": "auto",
+            "rerank_fallback": "linear",
+            "evidence_gate_enabled": false,
+            "evidence_gate_score_source": "auto",
+            "evidence_gate_low_threshold": null,
+            "evidence_gate_high_threshold": null,
+            "evidence_gate_vector_low_threshold": null,
+            "evidence_gate_vector_high_threshold": null,
+            "evidence_gate_cross_encoder_low_threshold": null,
+            "evidence_gate_cross_encoder_high_threshold": null,
+            "evidence_gate_threshold_version": "uncalibrated",
+            "temperature": 0.0,
+            "repeat_index": 0
+          },
+          "same_question_hash": true
+        }
+      ],
+      "recall": [
+        5,
+        8
+      ],
+      "n": 10,
+      "changed_queries": [],
+      "errors": 0,
+      "total_latency_ms": 650.7467998890206,
+      "exact_candidate": [
+        5,
+        8
+      ],
+      "selected": [
+        4,
+        8
+      ],
+      "exact_selected": [
+        4,
+        8
+      ]
+    }
+  }
+}

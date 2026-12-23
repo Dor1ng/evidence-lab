@@ -1,0 +1,1682 @@
+{
+  "config": {
+    "experiment_name": "online12-r3",
+    "collection": "holdout-v2",
+    "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\datasets\\holdout-v2.jsonl",
+    "dataset_sha256": "748df8512631972fe713fc6d48e73cbc0b64eaa3228bac082e822a8b1408f667",
+    "dataset_split": "blind",
+    "evaluation_mode": "full",
+    "corpus_sha256": "3ae14f2dac00d5cf3798c1239e29e32146f16f8ee97e03f730b3214fa7b2c95b",
+    "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "answer_model": "deepseek-chat",
+    "candidate_pool_size": 20,
+    "top_k": 5,
+    "context_k": 3,
+    "rerank_mode": "linear",
+    "rerank_vector_weight": 0.25,
+    "rerank_lexical_weight": 0.75,
+    "lexical_recall_enabled": true,
+    "retrieval_index_mode": "fts",
+    "fts_shortlist_size": 200,
+    "fts_ranking_mode": "bilingual",
+    "lexical_heading_weight": 0.2,
+    "source_diversity_penalty": 0.025,
+    "context_dedup_enabled": true,
+    "rrf_k": 60,
+    "rerank_model": "BAAI/bge-reranker-base",
+    "rerank_model_revision": "main",
+    "rerank_max_length": 512,
+    "rerank_batch_size": 16,
+    "rerank_device": "auto",
+    "rerank_fallback": "linear",
+    "evidence_gate_enabled": false,
+    "evidence_gate_score_source": "auto",
+    "evidence_gate_low_threshold": null,
+    "evidence_gate_high_threshold": null,
+    "evidence_gate_vector_low_threshold": null,
+    "evidence_gate_vector_high_threshold": null,
+    "evidence_gate_cross_encoder_low_threshold": null,
+    "evidence_gate_cross_encoder_high_threshold": null,
+    "evidence_gate_threshold_version": "uncalibrated",
+    "temperature": 0.0,
+    "repeat_index": 3
+  },
+  "results": {
+    "opt12-base": {
+      "sha256": "4501c825b851221a95201a274698ae3bb1dc3b93fdcf9166cfee91ab784cfdd6",
+      "metrics": {
+        "expected": 36,
+        "recall": 31,
+        "exact": 30,
+        "selected": 23,
+        "tokens": 0,
+        "ms": 85.8
+      },
+      "details": {
+        "E02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E05": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0
+        },
+        "E10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E11": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E12": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 1,
+          "selected": 1
+        },
+        "E13": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 1
+        },
+        "E14": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E15": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E16": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E18": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E20": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E21": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E23": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E24": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E25": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E27": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 0
+        },
+        "E28": {
+          "expected": 2,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E29": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E30": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 0
+        },
+        "E31": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 1
+        },
+        "E33": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E34": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E35": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E37": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E38": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E41": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E42": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E44": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E46": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E47": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E48": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E50": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      }
+    },
+    "opt12-dev": {
+      "sha256": "7b9ee50a2c92779343c71db553bd325583d117d5bb4a6d61008d60ef8be6a82e",
+      "metrics": {
+        "expected": 36,
+        "recall": 30,
+        "exact": 29,
+        "selected": 23,
+        "tokens": 0,
+        "ms": 80.8
+      },
+      "details": {
+        "E02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0
+        },
+        "E04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E05": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E08": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E11": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E12": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 1,
+          "selected": 1
+        },
+        "E13": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 1
+        },
+        "E14": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E15": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E16": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E18": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E20": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E21": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E23": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E24": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E25": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E27": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 0
+        },
+        "E28": {
+          "expected": 2,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E29": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E30": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E31": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E33": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 0
+        },
+        "E34": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E35": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E37": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E38": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E41": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E42": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E44": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E46": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E47": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E48": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E50": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      }
+    },
+    "opt12-locked": {
+      "sha256": "23bbb8a977af660fafee1220f5a9a27b1597e488f1a50b29b5d4a0dcb58e940f",
+      "metrics": {
+        "expected": 36,
+        "recall": 31,
+        "exact": 30,
+        "selected": 30,
+        "tokens": 0,
+        "ms": 92.2
+      },
+      "details": {
+        "E02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E05": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E11": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E12": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 1,
+          "selected": 1
+        },
+        "E13": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E14": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E15": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E16": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E18": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E20": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E21": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E23": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E24": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E25": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E27": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E28": {
+          "expected": 2,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E29": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E30": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E31": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E33": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E34": {
+          "expected": 2,
+          "recall": 2,
+          "exact": 2,
+          "selected": 2
+        },
+        "E35": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E37": {
+          "expected": 2,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        "E38": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E41": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E42": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E44": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E46": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E47": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E48": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        "E50": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      }
+    },
+    "online11-r1": {
+      "sha256": "122fe832e5eb1d99a6521c1b541b168647c98555d24a429beb789378c38e3ab8",
+      "metrics": {
+        "expected": 8,
+        "recall": 5,
+        "exact": 5,
+        "selected": 4,
+        "tokens": 7921,
+        "ms": 804.7,
+        "strict": 6,
+        "false_refusal": 4,
+        "refusal": 2,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "online11-r2": {
+      "sha256": "c147754c3b9530ab47bfa859e4ec2a12f58f8d2c5731041e80d9ebb8c78b969c",
+      "metrics": {
+        "expected": 8,
+        "recall": 5,
+        "exact": 5,
+        "selected": 4,
+        "tokens": 7914,
+        "ms": 1317.9,
+        "strict": 6,
+        "false_refusal": 4,
+        "refusal": 2,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "online11-r3": {
+      "sha256": "77b4c40e7221392477ea99d1918b9afad869afa041824c5e7426b96cde1be1b9",
+      "metrics": {
+        "expected": 8,
+        "recall": 5,
+        "exact": 5,
+        "selected": 4,
+        "tokens": 7919,
+        "ms": 807.2,
+        "strict": 6,
+        "false_refusal": 4,
+        "refusal": 2,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "online12-r1": {
+      "sha256": "884b81515392eab129356fcc272f8639bc13f44be4ad916a935640e7c8fecc3a",
+      "metrics": {
+        "expected": 8,
+        "recall": 8,
+        "exact": 8,
+        "selected": 7,
+        "tokens": 7942,
+        "ms": 1052.4,
+        "strict": 9,
+        "false_refusal": 1,
+        "refusal": 2,
+        "citation": [
+          8,
+          8
+        ],
+        "structural": [
+          8,
+          8
+        ],
+        "nli": {
+          "supported": 6,
+          "contradicted": 2
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "online12-r2": {
+      "sha256": "7a702ed0f1c297f235b88af0fbbb438d2c2d8e9611245cc4729b5c98897341da",
+      "metrics": {
+        "expected": 8,
+        "recall": 8,
+        "exact": 8,
+        "selected": 7,
+        "tokens": 7919,
+        "ms": 1004.1,
+        "strict": 9,
+        "false_refusal": 1,
+        "refusal": 2,
+        "citation": [
+          8,
+          8
+        ],
+        "structural": [
+          8,
+          8
+        ],
+        "nli": {
+          "supported": 5,
+          "insufficient": 2,
+          "contradicted": 1
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "online12-r3": {
+      "sha256": "96631ab370cfa29992690c6b1500dfd5bc0582860c21b9ffe27e9447be4c1637",
+      "metrics": {
+        "expected": 8,
+        "recall": 8,
+        "exact": 8,
+        "selected": 7,
+        "tokens": 8032,
+        "ms": 994.4,
+        "strict": 9,
+        "false_refusal": 1,
+        "refusal": 2,
+        "citation": [
+          10,
+          10
+        ],
+        "structural": [
+          10,
+          10
+        ],
+        "nli": {
+          "supported": 7,
+          "insufficient": 2,
+          "contradicted": 1
+        }
+      },
+      "details": {
+        "B01": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B02": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B03": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B04": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B05": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B06": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 0,
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "answerable": true,
+          "refused": true
+        },
+        "B07": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B08": {
+          "expected": 1,
+          "recall": 1,
+          "exact": 1,
+          "selected": 1,
+          "strict": true,
+          "reasons": [],
+          "answerable": true,
+          "refused": false
+        },
+        "B09": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        },
+        "B10": {
+          "expected": 0,
+          "recall": 0,
+          "exact": 0,
+          "selected": 0,
+          "strict": true,
+          "reasons": [],
+          "answerable": false,
+          "refused": true
+        }
+      }
+    },
+    "agent-online09": {
+      "metrics": {
+        "dev": {
+          "n": 24,
+          "success": 0.9583333333333334,
+          "selection": 0.9583333333333334,
+          "parameters": 0.9583333333333334,
+          "recovery": null,
+          "avg_steps": 2.0416666666666665,
+          "p95_ms": 2271.6349999999998,
+          "tokens": {
+            "planner": 16098,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        },
+        "acceptance": {
+          "n": 6,
+          "success": 1,
+          "selection": 1,
+          "parameters": 1,
+          "recovery": null,
+          "avg_steps": 2.1666666666666665,
+          "p95_ms": 1447.689,
+          "tokens": {
+            "planner": 4042,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        },
+        "total": {
+          "n": 30,
+          "success": 0.9666666666666667,
+          "selection": 0.9666666666666667,
+          "parameters": 0.9666666666666667,
+          "recovery": null,
+          "avg_steps": 2.066666666666667,
+          "p95_ms": 2271.6349999999998,
+          "tokens": {
+            "planner": 20140,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        }
+      },
+      "tasks": "0f167b98f39b36f2c3fc4786bfbbabfdf0632dc325b25ff3b8142c552458c3e0",
+      "sha256": {
+        "calls.json": "afdf505e57e17703af530781d3d4021f7314d5e03cb3f0bfb9d085b79bcf54eb",
+        "runs.jsonl": "a6e1b0f88477868897429961ab84583b098c2b2e29217cb8c42ec261723d2774",
+        "summary.json": "099189f54a3470eb4dd1aa3f2fcbc919b3c0b44866830db87af16340da78ba8c"
+      },
+      "calls": 59,
+      "tokens": 26948,
+      "failed": {
+        "compare-4": [
+          "selection",
+          "dependencies",
+          "writes",
+          "status",
+          "evidence",
+          "note",
+          "calculation",
+          "formula",
+          "result",
+          "parameters"
+        ]
+      }
+    },
+    "agent-online12": {
+      "metrics": {
+        "dev": {
+          "n": 24,
+          "success": 0.9166666666666666,
+          "selection": 0.9166666666666666,
+          "parameters": 1,
+          "recovery": null,
+          "avg_steps": 2.1666666666666665,
+          "p95_ms": 2379.916,
+          "tokens": {
+            "planner": 16141,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        },
+        "acceptance": {
+          "n": 6,
+          "success": 1,
+          "selection": 1,
+          "parameters": 1,
+          "recovery": null,
+          "avg_steps": 2.1666666666666665,
+          "p95_ms": 2359.47,
+          "tokens": {
+            "planner": 4053,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        },
+        "total": {
+          "n": 30,
+          "success": 0.9333333333333333,
+          "selection": 0.9333333333333333,
+          "parameters": 1,
+          "recovery": null,
+          "avg_steps": 2.1666666666666665,
+          "p95_ms": 2379.916,
+          "tokens": {
+            "planner": 20194,
+            "rag": null,
+            "reporter": null
+          },
+          "cost": null
+        }
+      },
+      "tasks": "0f167b98f39b36f2c3fc4786bfbbabfdf0632dc325b25ff3b8142c552458c3e0",
+      "sha256": {
+        "calls.json": "8a0168c886791a58fb8e583e2ca283f5885ea98c7b97df33796b02880d92d885",
+        "runs.jsonl": "be5066f733001b49afceaa7885c265c4fd139976d63e7b5c3c90d55af9246366",
+        "summary.json": "bdd5364cd5876e0e3eed513cfaef2fe09424b87f165d8c07f3716ffdba8ec854"
+      },
+      "calls": 60,
+      "tokens": 27496,
+      "failed": {
+        "unknown-1": [
+          "selection"
+        ],
+        "unknown-4": [
+          "selection"
+        ]
+      }
+    }
+  }
+}

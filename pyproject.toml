@@ -1,0 +1,8 @@
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "integration: storage, API, process, document parsing and concurrency contracts",
+    "slow: isolated performance checks and opt-in real model smoke tests",
+]

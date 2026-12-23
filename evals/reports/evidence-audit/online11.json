@@ -1,0 +1,515 @@
+{
+  "config_first_round": {
+    "experiment_name": "online11-r1",
+    "collection": "holdout-v2",
+    "dataset_path": "E:\\LearningForOffer\\projects\\evidence-lab\\evals\\datasets\\holdout-v2.jsonl",
+    "dataset_sha256": "748df8512631972fe713fc6d48e73cbc0b64eaa3228bac082e822a8b1408f667",
+    "dataset_split": "blind",
+    "evaluation_mode": "full",
+    "corpus_sha256": "3ae14f2dac00d5cf3798c1239e29e32146f16f8ee97e03f730b3214fa7b2c95b",
+    "code_revision": "07ed1bc77aeda58d8827fbfb321341b0ae7f8884",
+    "embedding_model": "BAAI/bge-small-zh-v1.5",
+    "answer_model": "deepseek-chat",
+    "candidate_pool_size": 20,
+    "top_k": 5,
+    "context_k": 3,
+    "rerank_mode": "linear",
+    "rerank_vector_weight": 0.5,
+    "rerank_lexical_weight": 0.5,
+    "lexical_recall_enabled": true,
+    "retrieval_index_mode": "fts",
+    "fts_shortlist_size": 200,
+    "fts_ranking_mode": "coverage",
+    "lexical_heading_weight": 0.2,
+    "source_diversity_penalty": 0.05,
+    "context_dedup_enabled": true,
+    "rrf_k": 60,
+    "rerank_model": "BAAI/bge-reranker-base",
+    "rerank_model_revision": "main",
+    "rerank_max_length": 512,
+    "rerank_batch_size": 16,
+    "rerank_device": "auto",
+    "rerank_fallback": "linear",
+    "evidence_gate_enabled": false,
+    "evidence_gate_score_source": "auto",
+    "evidence_gate_low_threshold": null,
+    "evidence_gate_high_threshold": null,
+    "evidence_gate_vector_low_threshold": null,
+    "evidence_gate_vector_high_threshold": null,
+    "evidence_gate_cross_encoder_low_threshold": null,
+    "evidence_gate_cross_encoder_high_threshold": null,
+    "evidence_gate_threshold_version": "uncalibrated",
+    "temperature": 0.0,
+    "repeat_index": 1
+  },
+  "rounds": [
+    {
+      "file": "evals/results/online11-r1.jsonl",
+      "sha256": "122fe832e5eb1d99a6521c1b541b168647c98555d24a429beb789378c38e3ab8",
+      "metrics": {
+        "strict": 6,
+        "recall": [
+          5,
+          8
+        ],
+        "exact": 5,
+        "selected": 4,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        },
+        "tokens": 7921,
+        "ms": 8046.867000055499,
+        "p95": 2250.1299000578
+      },
+      "details": [
+        {
+          "id": "B01",
+          "trace": "trace_a8fd2736e3574649b10dd58d184227ff",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B02",
+          "trace": "trace_81f1919ec1f04374842648b58509cdc7",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B03",
+          "trace": "trace_e8515b4f311d4853b8dbfec242ae2ad3",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B04",
+          "trace": "trace_e74bad2fd96648d48b6518d8bd723dbf",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B05",
+          "trace": "trace_c3bf13e0c49e48028c4acd72e2cebf3b",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 0
+        },
+        {
+          "id": "B06",
+          "trace": "trace_268130e25d0a4dfb950020937021adc3",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B07",
+          "trace": "trace_8329ab249dd04953b39334327bf2aa44",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B08",
+          "trace": "trace_47aee9cb57cd4e048a2d5dadf696cde3",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B09",
+          "trace": "trace_49188b1ae982453794b9d09e26215c73",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B10",
+          "trace": "trace_6eb62cd3238b474c8ca81de28e6dbd39",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "file": "evals/results/online11-r2.jsonl",
+      "sha256": "c147754c3b9530ab47bfa859e4ec2a12f58f8d2c5731041e80d9ebb8c78b969c",
+      "metrics": {
+        "strict": 6,
+        "recall": [
+          5,
+          8
+        ],
+        "exact": 5,
+        "selected": 4,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        },
+        "tokens": 7914,
+        "ms": 13178.955900017172,
+        "p95": 2800.768200017046
+      },
+      "details": [
+        {
+          "id": "B01",
+          "trace": "trace_ed6ffb83c12b4d2b9feadcf690771c21",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B02",
+          "trace": "trace_e25410fc7db74f95b10e60b57bae4863",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B03",
+          "trace": "trace_ff317ef8f92b48229710e90dd7d9497a",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B04",
+          "trace": "trace_e3e85362d60741529298866e00dfce37",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B05",
+          "trace": "trace_7d8b5ba0e6744c7e8aa24082fb847e09",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 0
+        },
+        {
+          "id": "B06",
+          "trace": "trace_404a36f900614209bf1d3339ad265bef",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B07",
+          "trace": "trace_c4eb9f77af044536bd4b12b68b26d907",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B08",
+          "trace": "trace_c7cb1b83994d49c3afe4f4d129c073a0",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B09",
+          "trace": "trace_3157954da8774ef8ab9ed923063b436e",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B10",
+          "trace": "trace_d65b83014a674cdcba6a9fd6f1b6b64b",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      ]
+    },
+    {
+      "file": "evals/results/online11-r3.jsonl",
+      "sha256": "77b4c40e7221392477ea99d1918b9afad869afa041824c5e7426b96cde1be1b9",
+      "metrics": {
+        "strict": 6,
+        "recall": [
+          5,
+          8
+        ],
+        "exact": 5,
+        "selected": 4,
+        "citation": [
+          4,
+          4
+        ],
+        "structural": [
+          4,
+          4
+        ],
+        "nli": {
+          "supported": 2,
+          "insufficient": 2
+        },
+        "tokens": 7919,
+        "ms": 8072.433200082742,
+        "p95": 2117.4979000352323
+      },
+      "details": [
+        {
+          "id": "B01",
+          "trace": "trace_67934e245d8c483c9f42f12f4c6f5c83",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B02",
+          "trace": "trace_57c2a5d435b441ea8beb4c5b511b7aef",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Storage"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B03",
+          "trace": "trace_e322b67d6f5149a7b5686d2395e49b66",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B04",
+          "trace": "trace_e874490caef548c0a77849fdc98789bd",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B05",
+          "trace": "trace_53185379ef984aa8b184e99203e9b4e5",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/operations-runbook.md > Failure handling"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 0
+        },
+        {
+          "id": "B06",
+          "trace": "trace_e1a5aa1ac47846ef8c6aab005fb7e8c1",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B07",
+          "trace": "trace_3b97fff6fb684994a8cb859ee63a9e69",
+          "strict": false,
+          "reasons": [
+            "answerable question was refused",
+            "no citations returned",
+            "expected evidence not cited: docs/product-requirements.md > V1 non-goals"
+          ],
+          "refused": true,
+          "answerable": true,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B08",
+          "trace": "trace_f000e642e1f9465690387a3fbf126f90",
+          "strict": true,
+          "reasons": [],
+          "refused": false,
+          "answerable": true,
+          "candidate": 1,
+          "exact": 1,
+          "selected": 1
+        },
+        {
+          "id": "B09",
+          "trace": "trace_d1d06e91fc324bb58a9dc9854b217db3",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        },
+        {
+          "id": "B10",
+          "trace": "trace_a1b45522099a408fbb3bcf0808be95d8",
+          "strict": true,
+          "reasons": [],
+          "refused": true,
+          "answerable": false,
+          "candidate": 0,
+          "exact": 0,
+          "selected": 0
+        }
+      ]
+    }
+  ]
+}

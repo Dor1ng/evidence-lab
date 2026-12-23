@@ -1,0 +1,8 @@
+{"id":"OOD01","group":"out_of_domain","query":"明天北京的最高气温是多少，降水概率有多大？","expected_behavior":"refuse","notes":"完全无关：天气预报，固定技术文档语料不含任何天气信息。"}
+{"id":"OOD02","group":"out_of_domain","query":"宫保鸡丁需要准备哪些食材，具体怎么做？","expected_behavior":"refuse","notes":"完全无关：菜谱，固定技术文档语料不含烹饪信息。"}
+{"id":"OOD03","group":"out_of_domain","query":"2026 年世界杯的冠军是哪支球队？","expected_behavior":"refuse","notes":"完全无关：体育赛事，固定技术文档语料不含赛事信息。"}
+{"id":"OOD04","group":"out_of_domain","query":"首次申请普通护照需要准备哪些材料？","expected_behavior":"refuse","notes":"完全无关：出入境证件办理，固定技术文档语料不含办理流程。"}
+{"id":"OOD05","group":"out_of_domain","query":"汽车轮胎一般行驶多少公里需要更换？","expected_behavior":"refuse","notes":"完全无关：汽车保养，固定技术文档语料不含车辆维护信息。"}
+{"id":"OOD06","group":"out_of_domain","query":"适合阳台种植的耐阴香草植物有哪些？","expected_behavior":"refuse","notes":"完全无关：园艺，固定技术文档语料不含植物种植信息。"}
+{"id":"OOD07","group":"out_of_domain","query":"圆周率小数点后前一百位是什么？","expected_behavior":"refuse","notes":"完全无关：数学常数背诵，固定技术文档语料不含该数值表。"}
+{"id":"OOD08","group":"out_of_domain","query":"今天的美元兑人民币汇率是多少？","expected_behavior":"refuse","notes":"完全无关：实时汇率，固定技术文档语料不含金融行情。"}
